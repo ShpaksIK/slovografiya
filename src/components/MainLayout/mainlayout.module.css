@@ -33,6 +33,7 @@ h2 {
   gap: 10px;
   align-content: stretch;
   margin-top: 10px;
+  max-width: 500px;
 }
 
 .main__entryText__input {
@@ -63,6 +64,30 @@ h2 {
 
 .main__entryText__button:hover {
   background-color: rgb(158, 171, 137);
+}
+
+.main__under {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  max-width: 500px;
+}
+
+.main__under__button {
+  border: none;
+  cursor: pointer;
+  color: rgb(158, 171, 137);
+  font-size: 1rem;
+  transition: all 0.2s;
+}
+
+.main__under__button:active {
+  transform: scale(0.9);
+}
+
+.main__under__lastWord__label {
+  color: #a1a1a1;
+  font-size: 0.9rem;
 }
 
 @media (max-width: 780px) {

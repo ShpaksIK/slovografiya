@@ -31,5 +31,3 @@ export const RUSSIAN_ALPHABET = [
   'Ю',
   'Я',
 ];
-
-export const testWords = ['ананас', 'азбука', 'арка'];

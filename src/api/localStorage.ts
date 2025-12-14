@@ -1,28 +1,34 @@
 export const checkStorage = () => {
-    if (!localStorage.getItem('slovography')) {
-        const gameObject = JSON.stringify({
-            'А': ['Арбуз']
-        });
-
-        localStorage.setItem('slovography', gameObject);
-    }
-}
-
-export const getWords = () => {
-    const stringWords = localStorage.getItem('slovography');
-
-    if (stringWords) {
-        return JSON.parse(stringWords);
-    }
-    
-    checkStorage();
-}
-
-export const saveWord = (text: string) => {
-    const gameObject = getWords();
-
-    const firstLetter = text[0];
-    gameObject[firstLetter].push(text);
+  if (!localStorage.getItem('slovography')) {
+    const gameObject = JSON.stringify({});
 
     localStorage.setItem('slovography', gameObject);
-}
+  }
+};
+
+export const getWords = () => {
+  const stringWords = localStorage.getItem('slovography');
+
+  if (stringWords) {
+    const parsedWords = JSON.parse(stringWords);
+    for (const key in parsedWords) {
+      parsedWords[key].reverse();
+    }
+    return parsedWords;
+  }
+
+  checkStorage();
+};
+
+export const saveWord = (text: string) => {
+  const gameObject = getWords();
+  const firstLetter = text[0];
+
+  if (!gameObject[firstLetter]) {
+    gameObject[firstLetter] = [];
+  }
+
+  gameObject[firstLetter].reverse().unshift(text);
+
+  localStorage.setItem('slovography', JSON.stringify(gameObject));
+};

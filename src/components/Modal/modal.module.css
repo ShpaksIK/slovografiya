@@ -1,0 +1,42 @@
+.modal__back {
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.modal {
+  padding: 20px;
+  border-radius: 15px;
+  background-color: #fff;
+  position: relative;
+}
+
+.modal__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  font-size: 1rem;
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.modal__close:hover {
+  scale: 1.2;
+}
+
+@media (max-width: 780px) {
+  .modal {
+    width: 100vw;
+  }
+}

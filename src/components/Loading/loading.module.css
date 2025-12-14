@@ -1,0 +1,27 @@
+.loading {
+  background-color: #eee;
+  border-radius: 5px;
+  height: 20px;
+  max-width: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.loading__block {
+  position: absolute;
+  top: -5px;
+  height: 30px;
+  width: 10px;
+  background-color: #f7f7f7;
+  animation: move 3s infinite ease;
+  transform: rotate(30deg);
+}
+
+@keyframes move {
+  0% {
+    left: 0;
+  }
+  100% {
+    left: 100%;
+  }
+}
