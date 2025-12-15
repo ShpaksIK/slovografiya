@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import style from './mainlayout.module.css';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../../store';
-import { addWord } from '../../store/reducers/wordSlice';
+import { addWord, disableError } from '../../store/reducers/wordSlice';
 
 const MainLayout: React.FC = () => {
   const dispatch = useDispatch();
   const lastWord = useSelector((state: RootState) => state.word.currentWord);
+  const isError = useSelector((state: RootState) => state.word.isError);
+  const currentLetter = useSelector((state: RootState) => state.word.currentLetter.toUpperCase());
 
   const [inputValue, setInputValue] = useState('');
   const handleChange = (event: any) => {
@@ -24,6 +26,18 @@ const MainLayout: React.FC = () => {
     }
   };
 
+  const entryTextRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (isError) {
+      entryTextRef.current?.classList.add(style.main__entryText_animationError);
+      dispatch(disableError());
+      setTimeout(() => {
+        entryTextRef.current?.classList.remove(style.main__entryText_animationError);
+      }, 2000);
+    }
+  }, [isError]);
+
   return (
     <main className={style.main}>
       <div className={style.main__info}>
@@ -31,16 +45,16 @@ const MainLayout: React.FC = () => {
         <p className={style.main__desc}>
           Назови как можно больше слово на заданную букву. Если не знаешь, воспользуйся подсказкой.
         </p>
-        <h2>Сейчас слово на букву {`А`}</h2>
+        <h2>Сейчас слово на букву {currentLetter}</h2>
       </div>
-      <div className={style.main__entryText}>
+      <div className={style.main__entryText} ref={entryTextRef}>
         <input
           className={style.main__entryText__input}
           type="text"
           onKeyDown={handleKeyDown}
           value={inputValue}
           onChange={handleChange}
-          placeholder={`Слово на букву ${'А'}...`}
+          placeholder={`Слово на букву ${currentLetter}...`}
         />
         <button
           className={style.main__entryText__button}

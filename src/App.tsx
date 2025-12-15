@@ -4,13 +4,15 @@ import WordPanel from './components/WordPanel/WordPanel';
 import style from './app.module.css';
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { setCurrentWord } from './store/reducers/wordSlice';
+import { setCurrentLetter, setCurrentWord } from './store/reducers/wordSlice';
+import NavBottom from './components/NavBottom/NavBottom';
 
 const App = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
     dispatch(setCurrentWord());
+    dispatch(setCurrentLetter('а'));
   }, []);
 
   return (
@@ -19,6 +21,7 @@ const App = () => {
       <div className={style.wrapper}>
         <MainLayout />
         <WordPanel />
+        <NavBottom />
       </div>
     </>
   );

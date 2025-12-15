@@ -36,6 +36,10 @@ h2 {
   max-width: 500px;
 }
 
+.main__entryText_animationError {
+  animation: drag 1.5s ease;
+}
+
 .main__entryText__input {
   background-color: #fff;
   box-shadow: 0px 0px 5px 0px rgba(34, 60, 80, 0.2);
@@ -90,6 +94,10 @@ h2 {
   font-size: 0.9rem;
 }
 
+.main__under__lastWord__word {
+  color: #000;
+}
+
 @media (max-width: 780px) {
   .wrapper {
     flex-direction: column;
@@ -100,5 +108,29 @@ h2 {
   .main__entryText__input {
     width: 100%;
     font-size: 1.5rem;
+  }
+}
+
+@keyframes drag {
+  0% {
+    margin-left: 0px;
+  }
+  10% {
+    margin-left: -20px;
+  }
+  20% {
+    margin-left: 20px;
+  }
+  30% {
+    margin-left: -20px;
+  }
+  40% {
+    margin-left: 20px;
+  }
+  50% {
+    margin-left: -20px;
+  }
+  100% {
+    margin-left: 0px;
   }
 }

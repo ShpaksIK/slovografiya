@@ -1,0 +1,52 @@
+.continue__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 400px;
+  width: 100vw;
+}
+
+h2 {
+  font-size: 1.5rem;
+}
+
+p {
+  color: #a1a1a1;
+}
+
+.continue__controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.continue__controls__button {
+  padding: 10px;
+  border-radius: 7px;
+  outline: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.continue__controls_cancel {
+  border: 1px solid #a1a1a1;
+  background-color: rgb(221, 221, 221);
+}
+
+.continue__controls__button:active {
+  transform: scale(0.9);
+}
+
+.continue__controls_delete {
+  background-color: rgb(215, 67, 67);
+  color: #fff;
+}
+
+.continue__controls_cancel:hover {
+  background-color: rgb(204, 204, 204);
+}
+
+.continue__controls_delete:hover {
+  background-color: rgb(187, 55, 55);
+}

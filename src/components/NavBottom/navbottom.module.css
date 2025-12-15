@@ -1,0 +1,25 @@
+.nav {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+.nav__button {
+  padding: 10px;
+  border-radius: 7px;
+  outline: none;
+  border: 1px solid #a1a1a1;
+  background-color: rgb(221, 221, 221);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav__button:hover {
+  background-color: rgb(204, 204, 204);
+}
+
+.nav__button:active {
+  transform: scale(0.9);
+}
