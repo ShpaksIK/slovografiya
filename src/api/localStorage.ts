@@ -32,3 +32,7 @@ export const saveWord = (text: string) => {
 
   localStorage.setItem('slovography', JSON.stringify(gameObject));
 };
+
+export const resetStorage = () => {
+  localStorage.setItem('slovography', JSON.stringify({}));
+};

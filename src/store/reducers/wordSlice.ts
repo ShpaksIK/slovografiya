@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { WordType } from '../../types/word';
-import { getWords, saveWord } from '../../api/localStorage';
+import { getWords, resetStorage, saveWord } from '../../api/localStorage';
 
 type WordState = {
   currentWord: string | null;
@@ -15,6 +15,7 @@ type WordState = {
       })
     | null;
   currentWordInformationLoading: boolean;
+  isError: boolean;
 };
 
 const initialState: WordState = {
@@ -23,6 +24,7 @@ const initialState: WordState = {
   openWords: getWords(),
   currentWordInformation: null,
   currentWordInformationLoading: false,
+  isError: false,
 };
 
 const todoSlice = createSlice({
@@ -32,11 +34,18 @@ const todoSlice = createSlice({
     addWord: (state, action: PayloadAction<Omit<WordType, 'id'>>) => {
       const firstLetter = action.payload.text[0];
 
-      if (state.openWords[state.currentLetter].includes(action.payload.text)) {
+      if (firstLetter !== state.currentLetter) {
+        state.isError = true;
+        return;
+      }
+
+      if (state.openWords[state.currentLetter]?.includes(action.payload.text)) {
+        state.isError = true;
         return;
       }
 
       if (firstLetter.charCodeAt(0) < 1072 || firstLetter.charCodeAt(0) > 1105) {
+        state.isError = true;
         return;
       }
 
@@ -66,8 +75,20 @@ const todoSlice = createSlice({
         state.currentWord = state.openWords[state.currentLetter][0];
       }
     },
+    setCurrentLetter: (state, action: PayloadAction<string>) => {
+      state.currentLetter = action.payload.toLowerCase();
+      state.currentWord = state.openWords[state.currentLetter]?.at(-1) || '';
+    },
+    disableError: (state) => {
+      state.isError = false;
+    },
+    resetWords: (state) => {
+      state.openWords = {};
+      resetStorage();
+    },
   },
 });
 
-export const { addWord, aboutWord, setCurrentWord } = todoSlice.actions;
+export const { addWord, aboutWord, setCurrentWord, setCurrentLetter, disableError, resetWords } =
+  todoSlice.actions;
 export default todoSlice.reducer;
