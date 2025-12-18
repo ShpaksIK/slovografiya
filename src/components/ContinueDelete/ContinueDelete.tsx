@@ -14,7 +14,7 @@ const ContinueDelete: React.FC<ContinueDeleteeProps> = ({ onClose }) => {
   const onResetWords = () => {
     dispatch(resetWords());
     onClose();
-  }
+  };
 
   return (
     <Modal onClose={onClose}>

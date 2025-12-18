@@ -10,16 +10,11 @@ const WordPanel: React.FC = () => {
     <section className={style.panel}>
       <h2>Введенные слова</h2>
       {!words && (
-        <p className={style.panel__words_no}>
-          Вы ещё не вводили слова на букву "{currentLetter}".
-        </p>
+        <p className={style.panel__words_no}>Вы ещё не вводили слова на букву "{currentLetter}".</p>
       )}
       <div className={style.panel__words}>
         {words?.map((word: string, index: number) => (
-          <div
-            key={`${word}-${index}`}
-            className={style.panel__word}
-          >
+          <div key={`${word}-${index}`} className={style.panel__word}>
             <p className={style.panel__word__main}>{word}</p>
             <p className={style.panel__word__count}># {index + 1}</p>
           </div>

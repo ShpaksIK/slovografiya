@@ -66,7 +66,7 @@ const todoSlice = createSlice({
     resetWords: (state) => {
       state.openWords = {};
       resetStorage();
-    }
+    },
   },
 });
 

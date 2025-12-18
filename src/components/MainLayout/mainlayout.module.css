@@ -97,7 +97,8 @@ h1 {
   font-size: var(--font-size-small);
 }
 
-.main__under__lastWord__word, .main__under__help__word {
+.main__under__lastWord__word,
+.main__under__help__word {
   color: var(--color-text);
 }
 

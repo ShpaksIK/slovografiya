@@ -23,7 +23,9 @@ const About: React.FC<AboutProps> = ({ onClose }) => {
         </div>
         <div className={style.about__info}>
           <p className={style.about__info__label}>Репозиторий</p>
-          <a href='https://github.com/ShpaksIK' target='_blank'>https://github.com/ShpaksIK</a>
+          <a href="https://github.com/ShpaksIK" target="_blank">
+            https://github.com/ShpaksIK
+          </a>
         </div>
       </div>
     </Modal>
