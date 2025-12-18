@@ -63,7 +63,6 @@ const MainLayout: React.FC = () => {
         >{`>`}</button>
       </div>
       <div className={style.main__under}>
-        <button className={style.main__under__button}>Подсказка</button>
         {lastWord && (
           <div className={style.main__under__lastWord}>
             <p className={style.main__under__lastWord__label}>Последнее слово</p>

@@ -8,12 +8,6 @@ type WordState = {
   openWords: {
     [key: string]: string[];
   };
-  currentWordInformation:
-    | (WordType & {
-        desc: string;
-        wiki?: string;
-      })
-    | null;
   currentWordInformationLoading: boolean;
   isError: boolean;
 };
@@ -22,7 +16,6 @@ const initialState: WordState = {
   currentWord: null,
   currentLetter: 'а',
   openWords: getWords(),
-  currentWordInformation: null,
   currentWordInformationLoading: false,
   isError: false,
 };
@@ -58,18 +51,6 @@ const todoSlice = createSlice({
 
       saveWord(action.payload.text);
     },
-    aboutWord: (state, action: PayloadAction<WordType>) => {
-      state.currentWordInformationLoading = true;
-      setTimeout(() => {
-        state.currentWordInformation = {
-          id: action.payload.id,
-          text: action.payload.text,
-          desc: 'Test description',
-          wiki: 'http://',
-        };
-        state.currentWordInformationLoading = false;
-      }, 3000);
-    },
     setCurrentWord: (state) => {
       if (state.openWords[state.currentLetter]) {
         state.currentWord = state.openWords[state.currentLetter][0];
@@ -85,10 +66,10 @@ const todoSlice = createSlice({
     resetWords: (state) => {
       state.openWords = {};
       resetStorage();
-    },
+    }
   },
 });
 
-export const { addWord, aboutWord, setCurrentWord, setCurrentLetter, disableError, resetWords } =
+export const { addWord, setCurrentWord, setCurrentLetter, disableError, resetWords } =
   todoSlice.actions;
 export default todoSlice.reducer;

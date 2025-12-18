@@ -77,7 +77,7 @@ h2 {
   max-width: 500px;
 }
 
-.main__under__button {
+.main__under__help__button {
   border: none;
   cursor: pointer;
   color: rgb(158, 171, 137);
@@ -85,7 +85,7 @@ h2 {
   transition: all 0.2s;
 }
 
-.main__under__button:active {
+.main__under__help__button:active {
   transform: scale(0.9);
 }
 
@@ -94,7 +94,7 @@ h2 {
   font-size: 0.9rem;
 }
 
-.main__under__lastWord__word {
+.main__under__lastWord__word, .main__under__help__word {
   color: #000;
 }
 
