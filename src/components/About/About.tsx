@@ -21,6 +21,10 @@ const About: React.FC<AboutProps> = ({ onClose }) => {
             как можно больше слов на неё.
           </p>
         </div>
+        <div className={style.about__info}>
+          <p className={style.about__info__label}>Репозиторий</p>
+          <a href='https://github.com/ShpaksIK' target='_blank'>https://github.com/ShpaksIK</a>
+        </div>
       </div>
     </Modal>
   );

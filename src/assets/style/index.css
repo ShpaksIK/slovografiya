@@ -41,4 +41,9 @@ body {
 a {
   color: var(--color-element-bg);
   text-decoration: none;
+  transition: all var(--transition-delay);
+}
+
+a:hover {
+  color: var(--color-element-bg-hover);
 }

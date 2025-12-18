@@ -3,7 +3,6 @@
   flex-direction: column;
   gap: 20px;
   max-width: 400px;
-  width: 100vw;
 }
 
 h2 {
@@ -49,4 +48,10 @@ p {
 
 .continue__controls_delete:hover {
   background-color: var(--color-danger-hover);
+}
+
+@media (max-width: 780px) {
+  .continue__inner {
+    max-width: 100vw;
+  }
 }
