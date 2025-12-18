@@ -7,11 +7,11 @@
 }
 
 h2 {
-  font-size: 1.5rem;
+  font-size: var(--font-size-large);
 }
 
 p {
-  color: #a1a1a1;
+  color: var(--color-text-secondary);
 }
 
 .continue__controls {
@@ -22,16 +22,16 @@ p {
 
 .continue__controls__button {
   padding: 10px;
-  border-radius: 7px;
+  border-radius: var(--border-radius-small);
   outline: none;
   border: none;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all var(--transition-delay);
 }
 
 .continue__controls_cancel {
-  border: 1px solid #a1a1a1;
-  background-color: rgb(221, 221, 221);
+  border: 1px solid var(--color-text-secondary);
+  background-color: var(--color-block-secondary-bg);
 }
 
 .continue__controls__button:active {
@@ -39,14 +39,14 @@ p {
 }
 
 .continue__controls_delete {
-  background-color: rgb(215, 67, 67);
+  background-color: var(--color-danger);
   color: #fff;
 }
 
 .continue__controls_cancel:hover {
-  background-color: rgb(204, 204, 204);
+  background-color: var(--color-block-secondary-bg-hover);
 }
 
 .continue__controls_delete:hover {
-  background-color: rgb(187, 55, 55);
+  background-color: var(--color-danger-hover);
 }

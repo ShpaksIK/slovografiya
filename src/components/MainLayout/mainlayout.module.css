@@ -16,16 +16,19 @@
 }
 
 h1 {
-  font-size: 3rem;
-  color: rgb(158, 171, 137);
+  font-size: var(--font-size-title);
+  color: var(--color-element-bg);
 }
 
 .main__desc {
-  font-size: 1.3rem;
+  font-size: var(--font-size-large);
+  color: var(--color-text-secondary);
+  font-weight: normal;
 }
 
-h2 {
-  font-size: 2rem;
+.main__current {
+  font-size: var(--font-size-large);
+  color: var(--color-text);
 }
 
 .main__entryText {
@@ -41,9 +44,9 @@ h2 {
 }
 
 .main__entryText__input {
-  background-color: #fff;
-  box-shadow: 0px 0px 5px 0px rgba(34, 60, 80, 0.2);
-  border-radius: 7px;
+  background-color: var(--color-block-bg);
+  box-shadow: var(--box-shadow);
+  border-radius: var(--border-radius-small);
   padding: 15px 20px;
   outline: none;
   border: none;
@@ -51,23 +54,23 @@ h2 {
 }
 
 .main__entryText__input::placeholder {
-  color: #ccc;
+  color: var(--color-text-secondary);
 }
 
 .main__entryText__button {
   width: 60px;
-  border-radius: 7px;
-  background-color: rgb(173, 187, 150);
+  border-radius: var(--border-radius-small);
+  background-color: var(--color-element-bg);
   cursor: pointer;
   outline: none;
   border: none;
-  box-shadow: 0px 0px 5px 0px rgba(34, 60, 80, 0.2);
+  box-shadow: var(--box-shadow);
   color: white;
-  transition: all 0.2s;
+  transition: all var(--transition-delay);
 }
 
 .main__entryText__button:hover {
-  background-color: rgb(158, 171, 137);
+  background-color: var(--color-element-bg-hover);
 }
 
 .main__under {
@@ -80,9 +83,9 @@ h2 {
 .main__under__help__button {
   border: none;
   cursor: pointer;
-  color: rgb(158, 171, 137);
+  color: var(--color-block-bg);
   font-size: 1rem;
-  transition: all 0.2s;
+  transition: all var(--transition-delay);
 }
 
 .main__under__help__button:active {
@@ -90,12 +93,12 @@ h2 {
 }
 
 .main__under__lastWord__label {
-  color: #a1a1a1;
-  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-small);
 }
 
 .main__under__lastWord__word, .main__under__help__word {
-  color: #000;
+  color: var(--color-text);
 }
 
 @media (max-width: 780px) {
@@ -107,7 +110,7 @@ h2 {
   }
   .main__entryText__input {
     width: 100%;
-    font-size: 1.5rem;
+    font-size: var(--font-size-large);
   }
 }
 

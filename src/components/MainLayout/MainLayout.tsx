@@ -42,10 +42,10 @@ const MainLayout: React.FC = () => {
     <main className={style.main}>
       <div className={style.main__info}>
         <h1>Игра "Словография"</h1>
-        <p className={style.main__desc}>
+        <h2 className={style.main__desc}>
           Назови как можно больше слово на заданную букву. Если не знаешь, воспользуйся подсказкой.
-        </p>
-        <h2>Сейчас слово на букву {currentLetter}</h2>
+        </h2>
+        <p className={style.main__current}>Сейчас слово на букву {currentLetter}</p>
       </div>
       <div className={style.main__entryText} ref={entryTextRef}>
         <input

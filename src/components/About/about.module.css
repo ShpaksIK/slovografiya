@@ -7,9 +7,9 @@
 }
 
 .about__info__label {
-  font-size: 0.9rem;
+  font-size: var(--font-size-small);
 }
 
 .about__info__content {
-  color: #000;
+  color: var(--color-text);
 }

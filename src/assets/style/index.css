@@ -1,3 +1,32 @@
+:root {
+  --color-bg: #eee;
+  --color-block-bg: #fff;
+  --color-block-bg-hover: #f2f2f2;
+  --color-block-secondary-bg: rgb(221, 221, 221);
+  --color-block-secondary-bg-hover: rgb(204, 204, 204);
+  --color-block-border: #a1a1a1;
+  --color-element-bg: rgb(158, 171, 137);
+  --color-element-bg-hover: rgb(137, 148, 118);
+  --color-danger: rgb(215, 67, 67);
+  --color-danger-hover: rgb(187, 55, 55);
+  --color-text: #000;
+  --color-text-secondary: #a1a1a1;
+
+  --font-size-small: 0.9rem;
+  --font-size-base: 1rem;
+  --font-size-large: 1.5rem;
+  --font-size-title: 3rem;
+
+  --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  --transition-delay: 0.2s;
+
+  --box-shadow: 0px 0px 5px 0px rgba(34, 60, 80, 0.2);
+
+  --border-radius-small: 7px;
+  --border-radius-large: 15px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,12 +34,11 @@
 }
 
 body {
-  background-color: #eee;
-  color: #000;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--color-bg);
+  font-family: var(--font-family);
 }
 
 a {
-  color: rgb(114, 123, 100);
+  color: var(--color-element-bg);
   text-decoration: none;
 }
