@@ -36,6 +36,7 @@
 body {
   background-color: var(--color-bg);
   font-family: var(--font-family);
+  overflow-y: hidden;
 }
 
 a {
@@ -46,4 +47,10 @@ a {
 
 a:hover {
   color: var(--color-element-bg-hover);
+}
+
+@media (max-width: 780px) {
+  body {
+    overflow-y: auto;
+  }
 }

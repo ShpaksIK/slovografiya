@@ -3,6 +3,7 @@ import style from './mainlayout.module.css';
 import { useDispatch, useSelector } from 'react-redux';
 import type { RootState } from '../../store';
 import { addWord, disableError } from '../../store/reducers/wordSlice';
+import ArrowSVG from '../svg/ArrowSVG';
 
 const MainLayout: React.FC = () => {
   const dispatch = useDispatch();
@@ -60,7 +61,7 @@ const MainLayout: React.FC = () => {
           className={style.main__entryText__button}
           title="Ввести слово"
           onClick={sendWord}
-        >{`>`}</button>
+        ><ArrowSVG /></button>
       </div>
       <div className={style.main__under}>
         {lastWord && (

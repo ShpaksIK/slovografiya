@@ -14,10 +14,18 @@ const NavBottom: React.FC = () => {
       {isAboutOpen && <About onClose={() => setIsAboutOpen(false)} />}
       {isContinueDeleteOpen && <ContinueDelete onClose={() => setIsContinueDeleteOpen(false)} />}
       <nav className={style.nav}>
-        <button className={style.nav__button} onClick={() => setIsAboutOpen(true)} title='Информация'>
+        <button
+          className={style.nav__button}
+          onClick={() => setIsAboutOpen(true)}
+          title="Информация"
+        >
           <InfoSVG />
         </button>
-        <button className={style.nav__button} onClick={() => setIsContinueDeleteOpen(true)} title='Сброс слов'>
+        <button
+          className={style.nav__button}
+          onClick={() => setIsContinueDeleteOpen(true)}
+          title="Сброс слов"
+        >
           <ResetSVG />
         </button>
       </nav>
