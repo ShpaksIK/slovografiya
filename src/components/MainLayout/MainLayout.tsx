@@ -57,11 +57,9 @@ const MainLayout: React.FC = () => {
           onChange={handleChange}
           placeholder={`Слово на букву ${currentLetter}...`}
         />
-        <button
-          className={style.main__entryText__button}
-          title="Ввести слово"
-          onClick={sendWord}
-        ><ArrowSVG /></button>
+        <button className={style.main__entryText__button} title="Ввести слово" onClick={sendWord}>
+          <ArrowSVG />
+        </button>
       </div>
       <div className={style.main__under}>
         {lastWord && (
