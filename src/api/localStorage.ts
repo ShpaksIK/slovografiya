@@ -18,6 +18,7 @@ export const getWords = () => {
   }
 
   checkStorage();
+  return {};
 };
 
 export const saveWord = (text: string) => {
