@@ -1,3 +1,4 @@
+import classNames from 'classnames';
 import Modal from '../Modal/Modal';
 import style from './about.module.css';
 

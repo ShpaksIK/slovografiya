@@ -16,6 +16,9 @@
   border-radius: var(--border-radius-large);
   background-color: var(--color-block-bg);
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal__close {
@@ -34,10 +37,4 @@
 
 .modal__close:hover {
   scale: 1.2;
-}
-
-@media (max-width: 780px) {
-  .modal {
-    width: 100vw;
-  }
 }

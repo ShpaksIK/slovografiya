@@ -1,9 +1,38 @@
 .nav {
   padding: 30px 100px;
   display: flex;
+  border-bottom: 1px solid var(--color-element-bg);
+}
+
+.nav__letters {
+  display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  border-bottom: 1px solid var(--color-element-bg);
+  flex-grow: 0.7;
+}
+
+.nav__user {
+  display: flex;
+  justify-content: center;
+  flex-grow: 0.3;
+}
+
+.nav__user button {
+  padding: 3px;
+  border-radius: var(--border-radius-small);
+  outline: none;
+  border: 1px solid var(--color-block-border);
+  background-color: var(--color-block-secondary-bg);
+  cursor: pointer;
+  transition: all var(--transition-delay);
+}
+
+.nav__user button:hover {
+  background-color: var(--color-block-secondary-bg-hover);
+}
+
+.nav__user button:active {
+  transform: scale(0.9);
 }
 
 .nav__button {
@@ -22,8 +51,87 @@
   background-color: var(--color-block-hover);
 }
 
+.nav__button_sign {
+  height: 35px;
+}
+
 .nav__button_active {
   border: 1px solid var(--color-element-bg);
+}
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  max-width: 300px;
+  padding: 20px;
+  width: 100%;
+}
+
+.auth__form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+}
+
+.auth__form__field {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth__form__field label {
+  font-size: var(--font-size-small);
+}
+
+.auth__form__field input {
+  padding: 8px 5px;
+  border: 1px solid var(--color-element-bg);
+  border-radius: var(--border-radius-small);
+  outline: none;
+  transition: all var(--transition-delay);
+  font-size: var(--font-size-base);
+}
+
+.auth__form__field input:focus {
+  border: 1px solid var(--color-element-bg-hover);
+}
+
+.auth__buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  width: 100%;
+}
+
+.auth__buttons p {
+  text-align: center;
+}
+
+.auth__button {
+  padding: 5px 10px;
+  outline: none;
+  border: 1px solid var(--color-element-bg);
+  background-color: var(--color-block-secondary-bg);
+  cursor: pointer;
+  display: inline-block;
+  border-radius: var(--border-radius-small);
+}
+
+.auth__button__alt {
+  padding: 5px 10px;
+  outline: none;
+  border: 1px solid var(--color-element-bg);
+  background-color: var(--color-block-secondary-bg);
+  cursor: pointer;
+  display: inline-block;
+  border-radius: var(--border-radius-small);
+}
+
+.auth__buttons p {
+  color: darkred;
 }
 
 @media (max-width: 780px) {
